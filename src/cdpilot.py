@@ -2042,7 +2042,8 @@ def cmd_ext_remove(ext_id):
 async def cmd_new_tab(url='about:blank'):
     """Open a new tab."""
     import urllib.parse
-    data = cdp_get(f'/json/new?{urllib.parse.quote(url, safe=":/?#[]@!$&\'()*+,;=")}')
+    SAFE_CHARS = ":/?#[]@!$&'()*+,;="
+    data = cdp_get(f'/json/new?{urllib.parse.quote(url, safe=SAFE_CHARS)}')
     if data:
         print(f'New tab opened: {data.get("url", url)}')
         print(f'  ID: {data.get("id", "?")}')
